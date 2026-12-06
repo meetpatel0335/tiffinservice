@@ -1,5 +1,12 @@
 import Link from "next/link";
+import { cacheLife } from "next/cache";
 import { AtSign, ChefHat, Globe, Share2 } from "lucide-react";
+
+async function getCurrentYear() {
+  "use cache";
+  cacheLife("max");
+  return new Date().getFullYear();
+}
 
 const columns = [
   {
@@ -30,7 +37,7 @@ const columns = [
   },
 ];
 
-export function Footer() {
+export async function Footer() {
   return (
     <footer className="mt-auto border-t border-border bg-white">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6">
@@ -76,7 +83,7 @@ export function Footer() {
           ))}
         </div>
         <div className="mt-10 flex flex-col items-center justify-between gap-3 border-t border-border pt-6 text-xs text-zinc-400 sm:flex-row">
-          <p>© {new Date().getFullYear()} TiffinWala. Made with love in Ahmedabad.</p>
+          <p>© {await getCurrentYear()} TiffinWala. Made with love in Ahmedabad.</p>
           <div className="flex gap-4">
             <Link href="/" className="hover:text-zinc-600">Privacy Policy</Link>
             <Link href="/" className="hover:text-zinc-600">Terms of Service</Link>
